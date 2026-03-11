@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Food Web App</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.12.1/font/bootstrap-icons.min.css">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+}
+
+/* HEADER */
+
+#head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:10px;
+background-color:#535383;
+color:white;
+flex-wrap:wrap;
+}
+
+#img{
+width:80px;
+}
+
+/* SEARCH */
+
+#search{
+display:flex;
+align-items:center;
+}
+
+#sec{
+padding:8px;
+border:none;
+border-radius:5px;
+}
+
+#b{
+padding:8px 12px;
+background:orange;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* CART */
+
+.account a{
+color:white;
+text-decoration:none;
+font-size:18px;
+}
+
+/* CATEGORY FILTER */
+
+.filter{
+text-align:center;
+margin:20px;
+}
+
+.filter button{
+padding:8px 15px;
+margin:5px;
+border:none;
+background:orange;
+cursor:pointer;
+}
+
+/* PRODUCTS */
+
+.food-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.food-box{
+width:240px;
+border:1px solid #ccc;
+border-radius:6px;
+text-align:center;
+padding-bottom:10px;
+}
+
+.food-img{
+width:100%;
+height:200px;
+}
+
+.price{
+color:green;
+font-weight:bold;
+}
+
+.cart-controls{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+}
+
+.cart-controls button{
+padding:6px 10px;
+border:none;
+background:orange;
+cursor:pointer;
+}
+
+.item-count{
+font-size:18px;
+font-weight:bold;
+}
+
+/* FOOTER */
+
+#footer{
+margin-top:40px;
+padding:40px;
+text-align:center;
+background:#333;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div id="head">
+
+<img id="img"
+src="https://media-exp1.licdn.com/dms/image/C510BAQFBzjdRUvTkhQ/company-logo_200_200/0/1563627549302"
+alt="Food Logo">
+
+<div id="search">
+
+<input type="text" id="sec" placeholder="Search food...">
+
+<button id="b" type="button" aria-label="Search" title="Search">
+<i class="bi bi-search"></i>
+</button>
+
+</div>
+
+<div class="account">
+
+<a href="cart.html">
+
+<i class="bi bi-cart"></i>
+
+<span id="cart-count">0</span>
+
+<span id="total-price">₹0</span>
+
+</a>
+
+</div>
+
+</div>
+
+<!-- CATEGORY FILTER -->
+
+<div class="filter">
+
+<button onclick="filterCategory('all')">All</button>
+<button onclick="filterCategory('veg')">Veg</button>
+<button onclick="filterCategory('seafood')">Seafood</button>
+<button onclick="filterCategory('pickle')">Pickles</button>
+
+</div>
+
+<!-- PRODUCTS -->
+
+<div class="food-container">
+
+<div class="food-box" data-category="pickle" data-price="250">
+
+<img class="food-img"
+src="https://sitarafoods.com/wp-content/uploads/2022/07/02-1.jpg"
+alt="Andhra Pickle">
+
+<h3 class="product-name">Andhra Pickle</h3>
+
+<p class="price">₹250</p>
+
+<div class="cart-controls">
+
+<button type="button" class="decrease">-</button>
+
+<span class="item-count">0</span>
+
+<button type="button" class="increase">+</button>
+
+</div>
+
+</div>
+
+
+<div class="food-box" data-category="seafood" data-price="300">
+
+<img class="food-img"
+src="https://sitarafoods.com/wp-content/uploads/2022/07/GREEN-TAMARIND-PRAWNS-PICKLE.jpg"
+alt="Prawns Pickle">
+
+<h3 class="product-name">Prawns Pickle</h3>
+
+<p class="price">₹300</p>
+
+<div class="cart-controls">
+
+<button type="button" class="decrease">-</button>
+
+<span class="item-count">0</span>
+
+<button type="button" class="increase">+</button>
+
+</div>
+
+</div>
+
+
+<div class="food-box" data-category="veg" data-price="220">
+
+<img class="food-img"
+src="https://sitarafoods.com/wp-content/uploads/2022/07/image-Mango_Pickle-1589890023716.jpg"
+alt="Mango Pickle">
+
+<h3 class="product-name">Mango Pickle</h3>
+
+<p class="price">₹220</p>
+
+<div class="cart-controls">
+
+<button type="button" class="decrease">-</button>
+
+<span class="item-count">0</span>
+
+<button type="button" class="increase">+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<div id="footer">
+
+<h2>For Special Orders</h2>
+
+<form>
+
+<input type="text" placeholder="Full Name" required><br><br>
+
+<input type="email" placeholder="Email" required><br><br>
+
+<textarea placeholder="Message"></textarea><br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</div>
+
+<script>
+
+/* LOAD CART */
+
+let totalCart = localStorage.getItem("cartCount") || 0;
+let totalPrice = localStorage.getItem("totalPrice") || 0;
+
+const cartDisplay = document.getElementById("cart-count");
+const priceDisplay = document.getElementById("total-price");
+
+cartDisplay.textContent = totalCart;
+priceDisplay.textContent = "₹" + totalPrice;
+
+/* PRODUCT CART */
+
+document.querySelectorAll(".food-box").forEach(box => {
+
+const price = parseInt(box.dataset.price);
+const increase = box.querySelector(".increase");
+const decrease = box.querySelector(".decrease");
+const countDisplay = box.querySelector(".item-count");
+
+let count = 0;
+
+increase.addEventListener("click", () => {
+
+count++;
+totalCart++;
+totalPrice += price;
+
+countDisplay.textContent = count;
+cartDisplay.textContent = totalCart;
+priceDisplay.textContent = "₹" + totalPrice;
+
+localStorage.setItem("cartCount", totalCart);
+localStorage.setItem("totalPrice", totalPrice);
+
+});
+
+decrease.addEventListener("click", () => {
+
+if(count>0){
+
+count--;
+totalCart--;
+totalPrice -= price;
+
+countDisplay.textContent = count;
+cartDisplay.textContent = totalCart;
+priceDisplay.textContent = "₹" + totalPrice;
+
+localStorage.setItem("cartCount", totalCart);
+localStorage.setItem("totalPrice", totalPrice);
+
+}
+
+});
+
+});
+
+/* SEARCH */
+
+const searchInput = document.getElementById("sec");
+
+searchInput.addEventListener("keyup", function(){
+
+const value = searchInput.value.toLowerCase();
+
+document.querySelectorAll(".food-box").forEach(product=>{
+
+const name = product.querySelector(".product-name").textContent.toLowerCase();
+
+product.style.display = name.includes(value) ? "block" : "none";
+
+});
+
+});
+
+/* CATEGORY FILTER */
+
+function filterCategory(category){
+
+document.querySelectorAll(".food-box").forEach(item=>{
+
+if(category==="all" || item.dataset.category===category){
+item.style.display="block";
+}else{
+item.style.display="none";
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
